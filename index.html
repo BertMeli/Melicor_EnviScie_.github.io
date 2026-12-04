@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EcoSphere | Environmental Science</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="Webpage.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <a class="brand" href="#">
+        <span class="brand-mark">♧</span>
+        <span>
+            EcoSphere
+            <small>Learn. Protect. Sustain.</small>
+        </span>
+    </a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#topics">Explore Topics</a>
+        <a href="#stories">Articles</a>
+        <a href="#action">Take Action</a>
+        <a href="#about">About Us</a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="round" onclick="document.getElementById('topics').scrollIntoView()">☰</button>
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-copy">
+
+        <div class="eyebrow">Understand Our Planet</div>
+
+        <h1>
+            Explore Earth.<br>
+            <span>Protect Our Future.</span>
+        </h1>
+
+        <p>
+            Discover the science behind our environment and learn
+            how small actions can create a healthier, more
+            sustainable world.
+        </p>
+
+        <button class="primary"
+            onclick="document.getElementById('topics').scrollIntoView({behavior:'smooth'})">
+            Start Exploring →
+        </button>
+
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="searchbar">
+
+        <div>
+            <label>What interests you?</label>
+            <input
+                id="topicSearch"
+                type="search"
+                placeholder="Search environmental topics">
+        </div>
+
+        <div>
+            <label>Study Area</label>
+            <select id="areaSelect">
+                <option value="all">All study areas</option>
+                <option>Climate</option>
+                <option>Biodiversity</option>
+                <option>Oceans</option>
+                <option>Forests</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Learning Level</label>
+            <select id="levelSelect">
+                <option>All levels</option>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+            </select>
+        </div>
+
+        <button onclick="filterTopics()">Explore ⌕</button>
+
+    </div>
+</section>
+
+<main>
+
+    <!-- BENEFITS -->
+    <section class="benefits">
+
+        <div class="benefit">
+            <span class="ico">♧</span>
+            <div>
+                <b>Science-Based Learning</b>
+                <small>Understand the facts behind nature</small>
+            </div>
+        </div>
+
+        <div class="benefit">
+            <span class="ico">♧</span>
+            <div>
+                <b>Explore Our Planet</b>
+                <small>Discover ecosystems around the world</small>
+            </div>
+        </div>
+
+        <div class="benefit">
+            <span class="ico">♡</span>
+            <div>
+                <b>Practical Solutions</b>
+                <small>Turn knowledge into positive action</small>
+            </div>
+        </div>
+
+        <div class="benefit">
+            <span class="ico">◎</span>
+            <div>
+                <b>A Greener Tomorrow</b>
+                <small>Build habits for a better future</small>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ENVIRONMENTAL TOPICS -->
+   
+<!-- ENVIRONMENTAL TOPICS -->
+<div class="section-head" id="topics">
+    <h2>Explore Environmental Topics 🌿</h2>
+    <a href="#topics">View All Topics →</a>
+</div>
+
+<section class="cards" id="topicCards">
+
+    <!-- CLIMATE CHANGE -->
+    <article class="topic-card"
+        data-category="Climate"
+        data-title="Climate Change"
+        onclick="openTopic(this)"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTopic(this)}"
+        tabindex="0"
+        role="button">
+
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=700&q=85"
+            alt="Mountain landscape">
+
+        <span class="rating">✦ Featured</span>
+
+        <div class="card-copy">
+            <b>Climate Change</b>
+            <small>Causes, impacts & solutions</small>
+        </div>
+    </article>
+
+
+    <!-- OCEAN CONSERVATION -->
+    <article class="topic-card"
+        data-category="Oceans"
+        data-title="Ocean Conservation"
+        onclick="openTopic(this)"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTopic(this)}"
+        tabindex="0"
+        role="button">
+
+        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=85"
+            alt="Ocean waves">
+
+        <span class="rating">✦ Explore</span>
+
+        <div class="card-copy">
+            <b>Ocean Conservation</b>
+            <small>Protecting marine ecosystems</small>
+        </div>
+    </article>
+
+
+    <!-- BIODIVERSITY -->
+    <article class="topic-card"
+        data-category="Biodiversity"
+        data-title="Biodiversity"
+        onclick="openTopic(this)"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTopic(this)}"
+        tabindex="0"
+        role="button">
+
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=700&q=85"
+            alt="Green forest">
+
+        <span class="rating">✦ Explore</span>
+
+        <div class="card-copy">
+            <b>Biodiversity</b>
+            <small>Life and ecosystems on Earth</small>
+        </div>
+    </article>
+
+
+    <!-- FOREST PROTECTION -->
+    <article class="topic-card"
+        data-category="Forests"
+        data-title="Forest Protection"
+        onclick="openTopic(this)"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTopic(this)}"
+        tabindex="0"
+        role="button">
+
+        <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=700&q=85"
+            alt="Forest trees">
+
+        <span class="rating">✦ Explore</span>
+
+        <div class="card-copy">
+            <b>Forest Protection</b>
+            <small>Forests, wildlife & restoration</small>
+        </div>
+    </article>
+
+</section>
+
+
+<!-- TOPIC INFORMATION POPUP -->
+<div class="topic-modal" id="topicModal">
+
+    <div class="modal-content">
+
+        <button class="close-modal"
+            onclick="closeTopic()">
+            &times;
+        </button>
+
+        <img id="modalImage" src="" alt="Environmental topic">
+
+        <div class="modal-body">
+
+            <span class="eyebrow">ENVIRONMENTAL SCIENCE</span>
+
+            <h2 id="modalTitle">Topic Title</h2>
+
+            <div id="modalDescription"></div>
+
+            <button class="primary" onclick="closeTopic()">
+                Back to Topics →
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- CATEGORIES -->
+    <section class="categories">
+
+        <button class="category active"
+            data-filter="all"
+            onclick="chooseCategory(this)">
+            <span>🌎</span> All Topics
+        </button>
+
+        <button class="category"
+            data-filter="Climate"
+            onclick="chooseCategory(this)">
+            <span>☀️</span> Climate
+        </button>
+
+        <button class="category"
+            data-filter="Oceans"
+            onclick="chooseCategory(this)">
+            <span>🌊</span> Oceans
+        </button>
+
+        <button class="category"
+            data-filter="Biodiversity"
+            onclick="chooseCategory(this)">
+            <span>🦋</span> Wildlife
+        </button>
+
+        <button class="category"
+            data-filter="Forests"
+            onclick="chooseCategory(this)">
+            <span>🌳</span> Forests
+        </button>
+
+        <button class="category"
+            data-filter="all"
+            onclick="document.getElementById('action').scrollIntoView({behavior:'smooth'})">
+            <span>♻️</span> Sustainability
+        </button>
+
+    </section>
+
+ 
+<!-- ENVIRONMENTAL STORIES -->
+<section class="stories" id="stories">
+
+    <div class="stories-intro">
+
+        <div class="eyebrow">Keep Discovering</div>
+
+        <h2>Environmental Stories & Insights</h2>
+
+        <p>
+            Read simple guides, explore current environmental
+            challenges, and find ideas that can make a difference
+            in your community.
+        </p>
+
+        <button class="dark-btn" onclick="openAllArticles()">
+            Read Latest Articles →
+        </button>
+
+    </div>
+
+
+    <!-- ARTICLE 1 -->
+    <article class="story-card"
+        onclick="openStory(this)"
+        tabindex="0"
+        role="button"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStory(this)}"
+        data-title="Why Biodiversity Matters"
+        data-article="biodiversity">
+
+        <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=700&q=85"
+            alt="Wildlife in forest">
+
+        <div>
+            <b>Why Biodiversity Matters</b>
+            <small>5 min read · Ecosystems</small>
+            <span class="read-more">Read Article →</span>
+        </div>
+
+    </article>
+
+
+    <!-- ARTICLE 2 -->
+    <article class="story-card"
+        onclick="openStory(this)"
+        tabindex="0"
+        role="button"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStory(this)}"
+        data-title="Simple Ways to Live Sustainably"
+        data-article="sustainability">
+
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=85"
+            alt="Green mountain valley">
+
+        <div>
+            <b>Simple Ways to Live Sustainably</b>
+            <small>4 min read · Everyday Action</small>
+            <span class="read-more">Read Article →</span>
+        </div>
+
+    </article>
+
+</section>
+
+
+<!-- ENVIRONMENTAL ACTION BANNER -->
+<section class="banner" id="action">
+
+    <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=90"
+        alt="Beautiful natural landscape">
+
+    <div class="banner-copy">
+
+        <div class="eyebrow">Small Steps. Big Impact.</div>
+
+        <h2>
+            Be Part of the<br>
+            Change We Need.
+        </h2>
+
+        <p>
+            Save energy, reduce waste, protect local habitats,
+            and inspire others. A sustainable future starts
+            with what we do today.
+        </p>
+
+        <button class="primary" onclick="openActionGuide()">
+            Discover Ways to Help →
+        </button>
+
+    </div>
+
+</section>
+
+
+    <!-- STATISTICS -->
+    <section class="stats" id="about">
+<div class="stat">
+    <span >🌳</span>
+    <div>
+        <b>Protect Nature</b>
+        <small>Save Our Environment</small>
+    </div>
+</div>
+
+<div class="stat">
+    <span">🌍</span>
+    <div>
+        <b>Our Planet</b>
+        <small>Our Home</small>
+    </div>
+</div>
+
+        <div class="stat">
+            <span>♻️</span>
+            <div>
+                <b>Act Today</b>
+                <small>Make a Difference</small>
+            </div>
+        </div>
+
+        <div class="stat">
+            <span>🤝</span>
+            <div>
+                <b>One Future</b>
+                <small>Work Together</small>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-brand">
+
+        <a class="brand" href="#">
+            <span class="brand-mark">♧</span>
+            <span>
+                EcoSphere
+                <small>Learn. Protect. Sustain.</small>
+            </span>
+        </a>
+
+        <p>
+            Making environmental science easier to understand
+            and encouraging everyone to care for our planet.
+        </p>
+
+    </div>
+
+    <div>
+        <h4>Explore</h4>
+        <a href="#topics">Climate Change</a>
+        <a href="#topics">Biodiversity</a>
+        <a href="#topics">Oceans</a>
+        <a href="#topics">Forests</a>
+    </div>
+
+    <div>
+        <h4>Resources</h4>
+        <a href="#stories">Articles</a>
+        <a href="#stories">Learning Guides</a>
+        <a href="#action">Take Action</a>
+        <a href="#about">About EcoSphere</a>
+    </div>
+
+    <div>
+        <h4>Get Involved</h4>
+        <a href="#action">Reduce Waste</a>
+        <a href="#action">Save Energy</a>
+        <a href="#action">Plant Native Trees</a>
+        <a href="#action">Protect Wildlife</a>
+    </div>
+
+</footer>
+
+<div class="copyright">
+    © 2026 EcoSphere. Learn today for a greener tomorrow.
+</div>
+
+<!-- Connect JavaScript -->
+<script src="Webpage.js"></script>
+
+</body>
+</html>
